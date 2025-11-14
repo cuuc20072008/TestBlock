@@ -1,0 +1,37 @@
+{
+  "usesTypeScript": true,
+  "usesStyledComponents": false,
+  "testLibrary": "None",
+  "component": {
+    "default": {
+      "path": "src/components",
+      "withStyle": true,
+      "withTest": false,
+      "withStory": false,
+      "withLazy": false,
+      "withIndex": true,
+      "customTemplates": {
+        "index": "tools/react-templates/component/index.ts",
+        "style": "tools/react-templates/component/TemplateName.module.less",
+        "component": "tools/react-templates/component/TemplateName.tsx",
+        "vm": "tools/react-templates/component/TemplateNameVm.tsx"
+      }
+    },
+    "page": {
+      "path": "src/modules",
+      "withLazy": false,
+      "withStory": false,
+      "withStyle": true,
+      "withTest": false,
+      "withIndex": true,
+      "customTemplates": {
+        "index": "tools/react-templates/page/index.ts",
+        "style": "tools/react-templates/page/TemplateName.module.less",
+        "component": "tools/react-templates/page/TemplateName.tsx",
+        "vm": "tools/react-templates/page/TemplateNameVm.tsx"
+      }
+    }
+  },
+  "usesCssModule": true,
+  "cssPreprocessor": "less"
+}

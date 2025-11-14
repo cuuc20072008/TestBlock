@@ -1,0 +1,174 @@
+# The following rules are unnecessary or might conflict with Prettier:
+
+# - @typescript-eslint/type-annotation-spacing
+# - arrow-parens
+# - brace-style
+# - comma-dangle
+# - dot-location
+# - eol-last
+# - function-paren-newline
+# - linebreak-style
+# - newline-per-chained-call
+# - no-multiple-empty-lines
+# - operator-linebreak
+# - padded-blocks
+# - quote-props
+# - semi
+
+# The following rules are enabled but cannot be automatically checked. See:
+# https://github.com/prettier/eslint-config-prettier#special-rules
+
+# - max-len
+# - quotes
+
+env:
+  browser: true
+  es2021: true
+  jest/globals: true
+parser: '@typescript-eslint/parser'
+extends:
+  - 'plugin:react-hooks/recommended'
+  - 'eslint:recommended'
+  - 'plugin:@typescript-eslint/recommended'
+  - plugin:react/recommended
+  - prettier
+root: true
+parserOptions:
+  project:
+    - 'tsconfig.json'
+ignorePatterns:
+  - 'report/*'
+  - 'coverage/*'
+  - 'jest/*'
+plugins:
+  - '@typescript-eslint'
+  - react-hooks
+settings:
+  react:
+    version: detect
+overrides:
+  - files:
+      - 'src/**/*.test.{ts,tsx}'
+    plugins:
+      - jest
+    extends:
+      - 'plugin:jest/recommended'
+    rules:
+      camelcase: off
+rules:
+  quotes:
+    - warn
+    - single
+    - avoidEscape: true
+      allowTemplateLiterals: false
+  no-undef: 'off'
+  react-hooks/rules-of-hooks: warn
+  react-hooks/exhaustive-deps: warn
+  react/react-in-jsx-scope: 'off'
+  max-len:
+    - warn
+    - code: 120
+      ignoreStrings: true
+      ignoreComments: true
+      ignoreUrls: true
+      ignoreRegExpLiterals: true
+      ignoreTemplateLiterals: true
+  prefer-const: warn
+  no-unused-vars: 'off'
+  '@typescript-eslint/no-unused-vars':
+    - warn
+    - varsIgnorePattern: _
+      argsIgnorePattern: ^_
+  prefer-template: warn
+  eqeqeq:
+    - warn
+    - always
+  no-else-return:
+    - warn
+    - allowElseIf: false
+  complexity: warn
+  '@typescript-eslint/consistent-type-assertions':
+    - warn
+    - assertionStyle: as
+  consistent-return: warn
+  no-restricted-syntax:
+    - warn
+    - selector: ForInStatement
+      message: >-
+        for..in loops iterate over the entire prototype chain, which is
+        virtually never what you want. Use Object.{keys,values,entries}, and
+        iterate over the resulting array.
+    - selector: LabeledStatement
+      message: >-
+        Labels are a form of GOTO; using them makes code confusing and hard to
+        maintain and understand.
+    - selector: WithStatement
+      message: >-
+        `with` is disallowed in strict mode because it makes code impossible to
+        predict and optimize.
+  object-shorthand: warn
+  '@typescript-eslint/no-unused-expressions':
+    - warn
+    - allowShortCircuit: true
+      allowTernary: true
+      allowTaggedTemplates: true
+  no-param-reassign: warn
+  no-unneeded-ternary: warn
+  no-restricted-properties:
+    - warn
+    - object: Math
+      property: pow
+      message: Please use ** instead
+  '@typescript-eslint/no-inferrable-types': warn
+  '@typescript-eslint/member-ordering':
+    - warn
+    - default:
+        - 'public-static-field'
+        - 'protected-static-field'
+        - 'private-static-field'
+        - 'static-field'
+        - 'public-static-method'
+        - 'protected-static-method'
+        - 'private-static-method'
+        - 'static-method'
+        - 'public-instance-field'
+        - 'protected-instance-field'
+        - 'private-instance-field'
+        - 'public-field'
+        - 'protected-field'
+        - 'private-field'
+        - 'instance-field'
+        - 'field'
+        - 'constructor'
+        - 'public-instance-method'
+        - 'protected-instance-method'
+        - 'private-instance-method'
+        - 'public-method'
+        - 'protected-method'
+        - 'private-method'
+        - 'instance-method'
+        - 'method'
+  # no-undefined: warn
+  camelcase: warn
+  # prefer-destructuring: 'warn'
+  # no-useless-constructor: off
+  '@typescript-eslint/no-useless-constructor': warn
+  '@typescript-eslint/prefer-function-type': warn
+  array-bracket-newline:
+    - warn
+    - consistent
+  curly:
+    - warn
+    - multi-line
+  implicit-arrow-linebreak:
+    - warn
+    - beside
+  prefer-arrow-callback: off
+  no-empty: warn
+  '@typescript-eslint/no-non-null-assertion': off
+  '@typescript-eslint/no-empty-interface': warn
+  '@typescript-eslint/no-empty-function': warn
+  '@typescript-eslint/ban-types': off
+  '@typescript-eslint/prefer-optional-chain': warn
+  '@typescript-eslint/no-explicit-any': warn
+  '@typescript-eslint/no-namespace': off

@@ -1,0 +1,43 @@
+#!/bin/bash
+
+ROOT=$PWD
+
+version=$1
+if [[ -z $version ]]; then
+  echo "请输入版本号! 如 0.0.1"
+  exit;
+fi
+
+crxName="模板插件$version.crx"
+
+extensionFile="$ROOT/buildTools/$crxName"
+backExtensionFile="$ROOT/buildTools/back_$crxName"
+
+if ! [[ -f $extensionFile ]]; then
+  echo "ERROR! Can't find $extensionFile"
+  exit;
+fi
+
+#create zip
+cd $ROOT/buildTools
+mv $extensionFile $backExtensionFile
+rm -rf 模板插件*
+mv $backExtensionFile $extensionFile
+
+#upload to oss
+python3 $ROOT/buildTools/upload_extension_to_oss.py $ROOT/buildTools/ $crxName
+echo "------------------------------------------------"
+echo "Extension version $version has been uploaded to oss"
+echo "------------------------------------------------"
+
+versionName=${version//./_}
+zipName="模板插件_$versionName"
+mkdir $zipName
+cp $extensionFile $zipName
+zip -r $zipName.zip $zipName
+
+python3 $ROOT/buildTools/upload_extension_to_oss.py $ROOT/buildTools/ $zipName.zip
+echo "------------------------------------------------"
+echo "Extension zip file has been uploaded to oss"
+echo "------------------------------------------------"
+

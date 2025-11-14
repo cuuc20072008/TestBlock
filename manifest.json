@@ -1,0 +1,64 @@
+{
+  "name": "template-extension",
+  "description": "template-extension",
+  "version": "1.0.0",
+  "manifest_version": 3,
+  "icons": {
+    "16": "static/logo/logo.png",
+    "32": "static/logo/logo.png",
+    "48": "static/logo/logo.png",
+    "128": "static/logo/logo.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "static/logo/logo.png",
+      "32": "static/logo/logo.png",
+      "48": "static/logo/logo.png",
+      "128": "static/logo/logo.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "permissions": [
+    "tts",
+    "proxy",
+    "storage",
+    "scripting",
+    "webRequest",
+    "contextMenus",
+    "unlimitedStorage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "content.css",
+        "content.js",
+        "static/*",
+        "webEventProxy.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "externally_connectable": {
+    "matches": []
+  }
+}
